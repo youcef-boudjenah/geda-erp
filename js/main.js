@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (query) {
                     countDisplay.textContent = `${visibleCount} module(s) sur ${totalRows}`;
                 } else {
-                    countDisplay.textContent = `${totalRows} modules d'exploitation`;
+                    countDisplay.textContent = `${totalRows} modules + Administration offerte`;
                 }
             }
         });

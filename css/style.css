@@ -1714,3 +1714,98 @@ code {
         font-size: 1.6rem;
     }
 }
+
+/* ==========================================================================
+   Price configurator (pricing section)
+   ========================================================================== */
+.configurator {
+    margin-top: 32px;
+    border: 1px solid var(--hairline);
+    border-radius: var(--surface-corner);
+    background-color: #ffffff;
+    padding: 24px;
+}
+
+.configurator-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.configurator-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary-text);
+}
+
+.configurator-desc {
+    margin-top: 4px;
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+    max-width: 60ch;
+}
+
+.configurator-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.configurator-grid {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 8px;
+}
+
+.cfg-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--hairline);
+    border-radius: var(--surface-corner);
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cfg-item:hover { border-color: var(--accent); }
+.cfg-item:has(input:checked) { border-color: var(--accent); background-color: #eef2ff; }
+.cfg-item input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+.cfg-item input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cfg-name { flex: 1; color: var(--primary-text); }
+.cfg-price { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted-text); white-space: nowrap; }
+
+.configurator-summary {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 16px;
+    border-radius: var(--surface-corner);
+    background-color: var(--surface);
+}
+
+.cfg-stat { display: flex; flex-direction: column; gap: 2px; }
+.cfg-label { font-size: 0.75rem; color: var(--muted-text); text-transform: uppercase; letter-spacing: 0.04em; }
+.cfg-stat strong { font-family: var(--font-mono); font-size: 1.05rem; color: var(--primary-text); }
+.cfg-stat .cfg-total { font-size: 1.4rem; color: var(--accent); }
+.configurator-summary .button { margin-left: auto; }
+.button.is-disabled { opacity: 0.45; pointer-events: none; }
+
+.configurator-note {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+}
+
+.configurator-note.is-pack { color: #15803d; font-weight: 600; }
+
+@media (max-width: 768px) {
+    .configurator { padding: 16px; }
+    .configurator-summary { gap: 16px; }
+    .configurator-summary .button { margin-left: 0; width: 100%; justify-content: center; }
+}

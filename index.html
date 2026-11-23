@@ -38,7 +38,7 @@
                 GEDA ERP Enterprise v2.5 est disponible · Conforme Plan Comptable SCF & Déclaration G50 DGI 2026
             </span>
             <a href="assets/downloads/GEDA_ERP_v2.5_Setup.exe" class="announcement-link" download>
-                Télécharger le Setup Windows (77.6 Mo) →
+                Télécharger le Setup Windows (78.0 Mo) →
             </a>
         </div>
     </div>
@@ -83,7 +83,7 @@
                 </nav>
                 <div class="mobile-drawer-cta">
                     <a href="assets/downloads/GEDA_ERP_v2.5_Setup.exe" class="button button-primary button-pill" download>
-                        Télécharger le Setup Windows (77.6 Mo)
+                        Télécharger le Setup Windows (78.0 Mo)
                     </a>
                 </div>
             </div>
@@ -107,7 +107,7 @@
 
                     <div class="hero-cta-group">
                         <a href="assets/downloads/GEDA_ERP_v2.5_Setup.exe" class="button button-primary button-pill" download>
-                            Télécharger l'Installateur (77.6 Mo)
+                            Télécharger l'Installateur (78.0 Mo)
                         </a>
                         <a href="#tarifs" class="button button-secondary button-pill">
                             Consulter l'Offre & Tarifs
@@ -247,13 +247,13 @@
                     <div class="process-node">
                         <div class="node-num">01</div>
                         <h3 class="node-title">Téléchargement</h3>
-                        <p class="node-desc">Téléchargez l'installateur Windows <code>GEDA_ERP_v2.5_Setup.exe</code> (77.6 Mo).</p>
+                        <p class="node-desc">Téléchargez l'installateur Windows <code>GEDA_ERP_v2.5_Setup.exe</code> (78.0 Mo).</p>
                     </div>
 
                     <div class="process-node">
                         <div class="node-num">02</div>
-                        <h3 class="node-title">Assistant Dédié</h3>
-                        <p class="node-desc">L'assistant <code>/setup/</code> configure votre base de données (SQLite ou MySQL) sans manipulation technique.</p>
+                        <h3 class="node-title">Démo ou Production</h3>
+                        <p class="node-desc">Au premier lancement, choisissez la démonstration (SQLite, entreprise d'exemple, sans clé) ou la production (connexion MySQL / MariaDB).</p>
                     </div>
 
                     <div class="process-node">
@@ -371,8 +371,8 @@
                         </div>
                         <div class="plan-meta">
                             <span class="plan-strike">Prix catalogue : 2 590 000 DA</span>
-                            <span class="plan-price price-highlight">1 650 000 DZD</span>
-                            <span class="plan-discount">Remise spéciale de -36 %</span>
+                            <span class="plan-price price-highlight">1 350 000 DZD</span>
+                            <span class="plan-discount">-48 % · 300 000 DA de moins qu'à la carte</span>
                         </div>
                         <div class="plan-cta">
                             <a href="#contact" class="button button-primary button-sm">Commander cette offre</a>
@@ -585,15 +585,45 @@
                             <tfoot>
                                 <tr class="total-row">
                                     <td colspan="2">
-                                        <strong>Total des 15 modules (Administration offerte)</strong>
+                                        <strong>Les 15 modules achetés à la carte</strong>
                                     </td>
                                     <td class="td-strike">2 590 000</td>
-                                    <td class="td-total">1 650 000</td>
-                                    <td class="td-total-badge">-36 %</td>
+                                    <td class="td-offer">1 650 000</td>
+                                    <td class="td-badge">-36 %</td>
+                                </tr>
+                                <tr class="total-row">
+                                    <td colspan="2">
+                                        <strong>Pack Suite Complète (Administration offerte)</strong>
+                                    </td>
+                                    <td class="td-strike">2 590 000</td>
+                                    <td class="td-total">1 350 000</td>
+                                    <td class="td-total-badge">-48 %</td>
                                 </tr>
                             </tfoot>
                         </table>
                     </div>
+                </div>
+
+                <!-- Price configurator: modules and prices are read from the table above -->
+                <div class="configurator" id="configurator" data-pack-price="1350000" data-whatsapp="213559905367">
+                    <div class="configurator-head">
+                        <div>
+                            <h3 class="configurator-title">Composez votre offre</h3>
+                            <p class="configurator-desc">Cochez les modules utiles à votre entreprise : le total se calcule en direct, et le prix du pack s'applique dès qu'il devient plus avantageux.</p>
+                        </div>
+                        <div class="configurator-actions">
+                            <button type="button" class="button button-outline button-sm" id="cfgAll">Tout sélectionner</button>
+                            <button type="button" class="button button-ghost button-sm" id="cfgNone">Effacer</button>
+                        </div>
+                    </div>
+                    <div class="configurator-grid" id="configuratorList" role="group" aria-label="Modules à inclure dans le devis"></div>
+                    <div class="configurator-summary" aria-live="polite">
+                        <div class="cfg-stat"><span class="cfg-label">Modules</span><strong id="cfgCount">0</strong></div>
+                        <div class="cfg-stat"><span class="cfg-label">Total licence à vie</span><strong id="cfgTotal" class="cfg-total">0 DA</strong></div>
+                        <div class="cfg-stat"><span class="cfg-label">Économie vs catalogue</span><strong id="cfgSaving">0 DA</strong></div>
+                        <a id="cfgWhatsapp" class="button button-primary button-sm is-disabled" href="#contact" target="_blank" rel="noopener" aria-disabled="true">Recevoir ce devis sur WhatsApp</a>
+                    </div>
+                    <p class="configurator-note" id="cfgNote">Sélectionnez au moins un module. Administration et installation incluses ; maintenance 100 000 DA/an à partir de la 2ème année.</p>
                 </div>
             </div>
         </section>
@@ -618,8 +648,8 @@
                     </div>
 
                     <div class="faq-item">
-                        <h3 class="faq-q">Quelle est la différence entre SQLite et MySQL ?</h3>
-                        <p class="faq-a">SQLite est idéal pour une installation autonome sur un seul poste sans configuration. MySQL 8.0+ est recommandé pour un fonctionnement multi-postes simultané sur réseau local d'entreprise.</p>
+                        <h3 class="faq-q">Démonstration ou production : quelle différence ?</h3>
+                        <p class="faq-a">Au premier lancement, choisissez « Démonstration » ou « Production ». La démonstration tourne sur SQLite avec une entreprise d'exemple, sans clé d'activation, limitée à 20 articles, 20 clients, 20 fournisseurs, 30 devis, commandes et factures et 5 utilisateurs. La production utilise MySQL / MariaDB, sans limite et en multi-postes, puis vous demande votre code d'activation.</p>
                     </div>
 
                     <div class="faq-item">
@@ -650,7 +680,7 @@
 
                 <div class="closing-actions">
                     <a href="assets/downloads/GEDA_ERP_v2.5_Setup.exe" class="button button-primary button-pill" download>
-                        Télécharger le Setup (77.6 Mo)
+                        Télécharger le Setup (78.0 Mo)
                     </a>
                     <a href="#contact" class="button button-inverted button-pill">
                         Contacter Youcef Boudjenah

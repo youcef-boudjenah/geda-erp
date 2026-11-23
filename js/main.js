@@ -77,6 +77,85 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ------------------------------------------------------------------------
+    // 3. Price configurator (modules and prices come from the pricing table)
+    // ------------------------------------------------------------------------
+    const configurator = document.getElementById('configurator');
+    if (configurator && table) {
+        const packPrice = Number(configurator.dataset.packPrice);
+        const phone = configurator.dataset.whatsapp;
+        const toNumber = (text) => Number(text.replace(/\D/g, ''));
+        const money = (n) => n.toLocaleString('fr-FR').replace(/[  ]/g, ' ') + ' DA';
+        const modules = [...table.querySelectorAll('tbody tr')]
+            .filter((row) => row.querySelector('.td-offer'))
+            .map((row) => ({
+                name: row.querySelector('strong').textContent.trim(),
+                catalog: toNumber(row.querySelector('.td-strike').textContent),
+                offer: toNumber(row.querySelector('.td-offer').textContent),
+            }));
+
+        const list = document.getElementById('configuratorList');
+        const boxes = modules.map((m) => {
+            const label = document.createElement('label');
+            label.className = 'cfg-item';
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            const name = document.createElement('span');
+            name.className = 'cfg-name';
+            name.textContent = m.name;
+            const price = document.createElement('span');
+            price.className = 'cfg-price';
+            price.textContent = money(m.offer);
+            label.append(box, name, price);
+            list.append(label);
+            return box;
+        });
+
+        const out = {
+            count: document.getElementById('cfgCount'),
+            total: document.getElementById('cfgTotal'),
+            saving: document.getElementById('cfgSaving'),
+            note: document.getElementById('cfgNote'),
+            whatsapp: document.getElementById('cfgWhatsapp'),
+        };
+        const defaultNote = out.note.textContent;
+
+        const update = () => {
+            const picked = modules.filter((m, i) => boxes[i].checked);
+            const sum = picked.reduce((t, m) => t + m.offer, 0);
+            const catalog = picked.reduce((t, m) => t + m.catalog, 0);
+            // The pack covers every module, so it wins as soon as it costs less than the selection.
+            const usePack = picked.length > 0 && sum >= packPrice;
+            const total = usePack ? packPrice : sum;
+            const fullCatalog = modules.reduce((t, m) => t + m.catalog, 0);
+
+            out.count.textContent = `${picked.length} / ${modules.length}`;
+            out.total.textContent = money(total);
+            out.saving.textContent = money((usePack ? fullCatalog : catalog) - total);
+            out.note.classList.toggle('is-pack', usePack);
+            if (!picked.length) {
+                out.note.textContent = defaultNote;
+            } else if (usePack) {
+                out.note.textContent = picked.length === modules.length
+                    ? `Pack Suite Complète appliqué : ${money(sum - packPrice)} de moins qu'à la carte.`
+                    : `Le Pack Suite Complète (les ${modules.length} modules) coûte moins cher que votre sélection : il est appliqué automatiquement.`;
+            } else {
+                out.note.textContent = `Pour ${money(packPrice - sum)} de plus, le Pack Suite Complète vous donne les ${modules.length} modules.`;
+            }
+
+            const chosen = usePack ? `Pack Suite Complète (${modules.length} modules)` : picked.map((m) => m.name).join(', ');
+            const message = `Bonjour GEDA Solution, je souhaite un devis GEDA ERP pour : ${chosen}. Total indicatif : ${money(total)}.`;
+            out.whatsapp.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            out.whatsapp.classList.toggle('is-disabled', !picked.length);
+            out.whatsapp.setAttribute('aria-disabled', String(!picked.length));
+        };
+
+        list.addEventListener('change', update);
+        document.getElementById('cfgAll').addEventListener('click', () => { boxes.forEach((b) => { b.checked = true; }); update(); });
+        document.getElementById('cfgNone').addEventListener('click', () => { boxes.forEach((b) => { b.checked = false; }); update(); });
+        update();
+    }
+
+    // ------------------------------------------------------------------------
     // 3. Hero Video Player Interaction
     // ------------------------------------------------------------------------
     const video = document.getElementById('heroVideo');
